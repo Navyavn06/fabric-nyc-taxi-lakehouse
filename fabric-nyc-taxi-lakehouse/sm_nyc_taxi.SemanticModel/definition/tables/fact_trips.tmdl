@@ -1,0 +1,174 @@
+table fact_trips
+	lineageTag: 9281b8b4-0a6d-4bf3-870a-31afbded4e57
+	sourceLineageTag: [dbo].[fact_trips]
+
+	measure 'Total Trips' = COUNTROWS(fact_trips)
+		formatString: 0
+		lineageTag: f0269088-82db-4cfd-8571-79e994198fb5
+
+		changedProperty = Name
+
+	measure Revenue = SUM(fact_trips[total_amount])
+		lineageTag: e3effc55-b00e-458a-9401-72a9f7175061
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VendorID
+		dataType: int64
+		formatString: 0
+		lineageTag: 385c7ef1-db8f-41da-a58f-d05d360c5257
+		sourceLineageTag: VendorID
+		summarizeBy: count
+		sourceColumn: VendorID
+
+		annotation SummarizationSetBy = Automatic
+
+	column tpep_pickup_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 572d781e-b20f-4050-8cb0-8f8802c4a39b
+		sourceLineageTag: tpep_pickup_datetime
+		summarizeBy: none
+		sourceColumn: tpep_pickup_datetime
+
+		annotation SummarizationSetBy = Automatic
+
+	column tpep_dropoff_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f6acfb7b-c909-425b-9765-3cc4e3457e15
+		sourceLineageTag: tpep_dropoff_datetime
+		summarizeBy: none
+		sourceColumn: tpep_dropoff_datetime
+
+		annotation SummarizationSetBy = Automatic
+
+	column passenger_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a936161-738f-4718-828d-412ffeb87839
+		sourceLineageTag: passenger_count
+		summarizeBy: sum
+		sourceColumn: passenger_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column trip_distance
+		dataType: double
+		lineageTag: 86d93840-a5a5-4ce3-9de4-f2f8ebb404ba
+		sourceLineageTag: trip_distance
+		summarizeBy: sum
+		sourceColumn: trip_distance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PULocationID
+		dataType: int64
+		formatString: 0
+		lineageTag: cdf46737-2da0-4be2-b44f-bd935d9005b6
+		sourceLineageTag: PULocationID
+		summarizeBy: count
+		sourceColumn: PULocationID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOLocationID
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a5294fe-ea19-4a90-b8f8-a6a5a5b17705
+		sourceLineageTag: DOLocationID
+		summarizeBy: count
+		sourceColumn: DOLocationID
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_type
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b10c9f7-f52c-478e-b0b5-0dae66fb4a2b
+		sourceLineageTag: payment_type
+		summarizeBy: none
+		sourceColumn: payment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column fare_amount
+		dataType: double
+		lineageTag: 16338296-f93b-452b-a53b-82dc7316caa2
+		sourceLineageTag: fare_amount
+		summarizeBy: sum
+		sourceColumn: fare_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tip_amount
+		dataType: double
+		lineageTag: 617cea39-5d87-4d97-ae53-0dc0cf5bdfa0
+		sourceLineageTag: tip_amount
+		summarizeBy: sum
+		sourceColumn: tip_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_amount
+		dataType: double
+		lineageTag: 6c7ce19d-a983-40af-9d2a-acc9cf2d490e
+		sourceLineageTag: total_amount
+		summarizeBy: sum
+		sourceColumn: total_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column source_month
+		dataType: string
+		lineageTag: 08a88b0d-d3b9-45d3-b405-24861ad52837
+		sourceLineageTag: source_month
+		summarizeBy: none
+		sourceColumn: source_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column pickup_zone_key
+		dataType: string
+		lineageTag: 8a75f46f-e5a1-403c-9187-f851eefb6da6
+		sourceLineageTag: pickup_zone_key
+		summarizeBy: none
+		sourceColumn: pickup_zone_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column dropoff_zone_key
+		dataType: string
+		lineageTag: 703fc180-94a2-4829-9deb-129190ae9f2c
+		sourceLineageTag: dropoff_zone_key
+		summarizeBy: none
+		sourceColumn: dropoff_zone_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 314d7a23-7176-4d19-b685-a9492e9a743f
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_trips = entity
+		mode: directLake
+		source
+			entityName: fact_trips
+			expressionSource: 'DirectLake - lh_taxi'
+

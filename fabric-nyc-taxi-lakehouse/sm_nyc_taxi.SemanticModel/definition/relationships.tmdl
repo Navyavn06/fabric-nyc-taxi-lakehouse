@@ -1,0 +1,12 @@
+relationship 973e3621-c92e-7cd2-cd1b-8cbca5b68351
+	fromColumn: fact_trips.pickup_zone_key
+	toColumn: dim_zone.zone_key
+
+relationship 499d848c-b090-4eec-71c4-669442d5ed76
+	fromColumn: fact_trips.date_key
+	toColumn: dim_date.date_key
+
+relationship 5b24848b-7b9d-9e82-0d02-1ac985ca7735
+	fromColumn: fact_trips.payment_type
+	toColumn: dim_payment.payment_type
+

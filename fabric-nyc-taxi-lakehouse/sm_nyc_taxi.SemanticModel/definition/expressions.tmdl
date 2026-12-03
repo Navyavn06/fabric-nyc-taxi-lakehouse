@@ -1,0 +1,11 @@
+expression 'DirectLake - lh_taxi' =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/443350a6-c493-4f90-ac38-25a25eb15796/5a3f296d-a61b-48f5-9521-13af6287329e", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: ad94e979-4166-4624-8ffa-18fc4d1209ce
+
+	annotation PBI_IncludeFutureArtifacts = False
+
+	annotation PBI_RemovedChildren = [{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[dbo].[silver_trips]"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[dbo].[quarantine_trips]"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[dbo].[audit_load]"}},"objectType":"Table"}]
+

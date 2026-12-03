@@ -1,0 +1,29 @@
+table dim_payment
+	lineageTag: 9c3431f9-e28b-4b6d-ab13-ec0b289f80e6
+	sourceLineageTag: [dbo].[dim_payment]
+
+	column payment_type
+		dataType: int64
+		formatString: 0
+		lineageTag: de93b03a-6deb-45ba-8e55-5970fcc73b9d
+		sourceLineageTag: payment_type
+		summarizeBy: none
+		sourceColumn: payment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_name
+		dataType: string
+		lineageTag: 3c019eec-71c7-429f-a8a6-014c9caa41a8
+		sourceLineageTag: payment_name
+		summarizeBy: none
+		sourceColumn: payment_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_payment = entity
+		mode: directLake
+		source
+			entityName: dim_payment
+			expressionSource: 'DirectLake - lh_taxi'
+

@@ -1,0 +1,95 @@
+table dim_zone
+	lineageTag: 87923ff8-3ccc-42a4-a17e-a2799e489efd
+	sourceLineageTag: [dbo].[dim_zone]
+
+	column location_id
+		dataType: int64
+		formatString: 0
+		lineageTag: e43d6031-e081-437c-9520-281213a28557
+		sourceLineageTag: location_id
+		summarizeBy: none
+		sourceColumn: location_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column borough
+		dataType: string
+		lineageTag: d6a8f121-0be4-4b4a-acf2-d0e2f712f494
+		sourceLineageTag: borough
+		summarizeBy: none
+		sourceColumn: borough
+
+		annotation SummarizationSetBy = Automatic
+
+	column zone
+		dataType: string
+		lineageTag: 0d3dc986-49d4-4d36-b9dd-6bdf5ece579d
+		sourceLineageTag: zone
+		summarizeBy: none
+		sourceColumn: zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_zone
+		dataType: string
+		lineageTag: a1aaa042-1c10-426d-a9df-10234be7894c
+		sourceLineageTag: service_zone
+		summarizeBy: none
+		sourceColumn: service_zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column row_hash
+		dataType: string
+		lineageTag: 277e5927-dd20-41d2-b29f-94159e58036b
+		sourceLineageTag: row_hash
+		summarizeBy: none
+		sourceColumn: row_hash
+
+		annotation SummarizationSetBy = Automatic
+
+	column valid_from
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 96ffa58d-8c8c-4fd5-a2a5-3866b1c6da4f
+		sourceLineageTag: valid_from
+		summarizeBy: none
+		sourceColumn: valid_from
+
+		annotation SummarizationSetBy = Automatic
+
+	column valid_to
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3c985948-61a3-4173-b28f-f527b28cd691
+		sourceLineageTag: valid_to
+		summarizeBy: none
+		sourceColumn: valid_to
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_current
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1d019dd8-bf46-4b44-af20-03a0452ba81e
+		sourceLineageTag: is_current
+		summarizeBy: none
+		sourceColumn: is_current
+
+		annotation SummarizationSetBy = Automatic
+
+	column zone_key
+		dataType: string
+		lineageTag: 02bd6c31-c305-4826-af9a-40d012293361
+		sourceLineageTag: zone_key
+		summarizeBy: none
+		sourceColumn: zone_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_zone = entity
+		mode: directLake
+		source
+			entityName: dim_zone
+			expressionSource: 'DirectLake - lh_taxi'
+
